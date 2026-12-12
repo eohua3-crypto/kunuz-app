@@ -532,6 +532,17 @@ body[data-screen="home"] #participants-button{position:static!important;justify-
  body[data-layout="stage"] .home-layout .cover{align-self:center}
  body[data-layout="stage"] .cover-copy h1{font-size:clamp(2.4rem,9vw,4.6rem)}
 }
+
+/* v11: big-screen (wall display) scaling for home/quiz/result */
+@media(min-width:1200px) and (min-aspect-ratio:1/1){
+ body[data-screen="home"] .top,body[data-screen="home"] main,body[data-screen="home"] #footer,
+ body[data-screen="quiz"] .top,body[data-screen="quiz"] main,body[data-screen="quiz"] #footer,
+ body[data-screen="result"] .top,body[data-screen="result"] main,body[data-screen="result"] #footer{zoom:var(--ui-zoom,1)}
+ body[data-screen="quiz"] .top,body[data-screen="quiz"] main,body[data-screen="quiz"] #footer,
+ body[data-screen="result"] .top,body[data-screen="result"] main,body[data-screen="result"] #footer{zoom:var(--quiz-zoom,1)}
+ body[data-layout="stage"][data-screen="home"] .home-layout{min-height:var(--home-h,420px);align-content:space-between}
+ body[data-layout="stage"][data-screen="home"] .home-layout .cover{align-self:center}
+}
 </style>
 </head>
 <body data-screen="splash">
@@ -1116,23 +1127,12 @@ function goHome() {
   stopClock();
   resetPause();
   game = undefined;
+  showScreen('home');
+  $('home-title').focus({preventScroll: true});
   if(competitionStarted){
     competitionStarted=false;openingStopped=false;openingFinished=false;openingTrack.muted=false;
     try{openingTrack.currentTime=0}catch(e){}
-    showScreen('welcome');$('welcome-title').focus({preventScroll: true});
-    window.__replayPoem=true;
     tryOpeningTrack();
-  } else {
-    showScreen('home');
-    $('home-title').focus({preventScroll: true});
-    if(window.__replayPoem){
-      window.__replayPoem=false;
-      if(openingTrack.paused||openingTrack.ended){
-        openingStopped=false;openingFinished=false;openingTrack.muted=false;
-        try{openingTrack.currentTime=0}catch(e){}
-        tryOpeningTrack();
-      }
-    }
   }
 }
 
@@ -1346,6 +1346,17 @@ const _show2=showScreen;showScreen=function(id){_show2(id);updateEdgeBack();};up
 // edge arrows also on home (back to the welcome screen)
 updateEdgeBack=function(){const s=document.body.dataset.screen,on=s==='quiz'||s==='result'||s==='home';document.getElementById('edge-r').hidden=!on;document.getElementById('edge-l').hidden=!on;};
 updateEdgeBack();
+
+// v11: scale UI up on big landscape screens so the panel fills the display.
+function fitBigScreen(){
+ const w=window.innerWidth,hh=window.innerHeight,big=w>=1200&&w>=hh;
+ const z=big?Math.min(3.2,Math.max(1,w/1366)):1;
+ const r=document.documentElement.style;
+ r.setProperty('--ui-zoom',z.toFixed(3));
+ r.setProperty('--quiz-zoom',(big?Math.min(3.2,Math.max(0.75,Math.min(w/1366,hh/1090))):1).toFixed(3));
+ r.setProperty('--home-h',Math.max(360,Math.round(hh/z-190))+'px');
+}
+fitBigScreen();window.addEventListener('resize',fitBigScreen);
 
 startOpeningTrack();
 </script>
