@@ -1120,10 +1120,19 @@ function goHome() {
     competitionStarted=false;openingStopped=false;openingFinished=false;openingTrack.muted=false;
     try{openingTrack.currentTime=0}catch(e){}
     showScreen('welcome');$('welcome-title').focus({preventScroll: true});
+    window.__replayPoem=true;
     tryOpeningTrack();
   } else {
     showScreen('home');
     $('home-title').focus({preventScroll: true});
+    if(window.__replayPoem){
+      window.__replayPoem=false;
+      if(openingTrack.paused||openingTrack.ended){
+        openingStopped=false;openingFinished=false;openingTrack.muted=false;
+        try{openingTrack.currentTime=0}catch(e){}
+        tryOpeningTrack();
+      }
+    }
   }
 }
 
