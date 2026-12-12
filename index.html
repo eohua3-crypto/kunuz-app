@@ -1109,7 +1109,7 @@ $('leave').addEventListener('close', () => {
 });
 
 $('sound').addEventListener('click', () => {
-  if (settings.sound && openingBlocked && !competitionStarted && !openingStopped && !openingFinished) { tryOpeningTrack(); prepareAudio(); return; }
+  if (settings.sound && openingBlocked && !competitionStarted && !openingStopped && !openingFinished) { if(openingTrack.muted){openingTrack.muted=false;openingBlocked=false;openingTrack.dataset.blocked='0';setSoundButton();} tryOpeningTrack(); prepareAudio(); return; }
   settings.sound = !settings.sound;
   if (!settings.sound) { openingTrack.pause(); openingBlocked=false; openingTrack.dataset.blocked='0'; }
   else { tryOpeningTrack(); prepareAudio(); }
@@ -1143,8 +1143,16 @@ function tryOpeningTrack(){
  openingPending=true;
  let attempt;
  try{attempt=openingTrack.play();}catch(error){openingPending=false;openingBlocked=true;openingTrack.dataset.blocked='1';setSoundButton();return;}
- Promise.resolve(attempt).then(()=>{openingPending=false;openingBlocked=false;openingTrack.dataset.blocked='0';if(competitionStarted||openingStopped||!settings.sound)openingTrack.pause();setSoundButton();}).catch(()=>{openingPending=false;openingBlocked=!openingStopped&&!competitionStarted&&settings.sound;openingTrack.dataset.blocked=openingBlocked?'1':'0';setSoundButton();});
+ Promise.resolve(attempt).then(()=>{openingPending=false;openingBlocked=false;openingTrack.dataset.blocked='0';if(competitionStarted||openingStopped||!settings.sound)openingTrack.pause();setSoundButton();}).catch(()=>{openingPending=false;openingBlocked=!openingStopped&&!competitionStarted&&settings.sound;openingTrack.dataset.blocked=openingBlocked?'1':'0';setSoundButton();if(openingBlocked){openingTrack.muted=true;const m=openingTrack.play();if(m&&m.catch)m.then(()=>{openingTrack.dataset.muted='1';}).catch(()=>{openingTrack.muted=false;});}});
 }
+// Autoplay with sound is blocked until the first touch: play muted now, unmute on the very first touch/scroll/key.
+function unmuteOpeningOnGesture(e){
+ if(!e.isTrusted||!openingTrack.muted||competitionStarted||openingStopped||openingFinished||!settings.sound)return;
+ if(e.target instanceof Element && e.target.closest('#sound,[data-round],[data-category-shortcut]'))return;
+ openingTrack.muted=false;openingTrack.volume=1;openingTrack.dataset.muted='0';
+ if(openingTrack.paused)tryOpeningTrack();else{openingBlocked=false;openingTrack.dataset.blocked='0';setSoundButton();}
+}
+for(const ev of ['pointerdown','pointerup','touchend','mouseup','keydown'])document.addEventListener(ev,unmuteOpeningOnGesture,true);
 function startOpeningTrack(){if(introStarted)return;beginIntro();tryOpeningTrack();}
 openingTrack.addEventListener('ended',()=>{openingFinished=true;openingBlocked=false;openingTrack.dataset.blocked='0';setSoundButton();});
 // Touch/pointer activation is needed only when the browser blocks autoplay.
