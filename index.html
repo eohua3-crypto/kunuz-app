@@ -492,6 +492,27 @@ body[data-layout="stage"][data-card-shape="square"] .stage-category{border-radiu
 #edge-l{left:0;border-radius:0 18px 18px 0}
 .edge-back[hidden]{display:none}
 @media(min-width:1200px){.edge-back{width:76px;height:170px;font-size:4rem}}
+
+/* v8 */
+.stage-category-grid,body[data-layout="stage"] .stage-category-grid{display:none!important}
+body[data-screen="home"] #sections-button,body[data-screen="home"] #settings-button{position:absolute!important;left:14px;margin:0!important;min-width:0!important;width:auto;min-height:0!important;height:clamp(42px,5.4vh,66px);padding:0 clamp(14px,1.6vw,28px)!important;font-size:clamp(1rem,1.5vw,1.7rem)!important;z-index:5}
+body[data-screen="home"] #sections-button{top:14px}
+body[data-screen="home"] #settings-button{top:calc(14px + clamp(42px,5.4vh,66px) + 10px)}
+body[data-screen="home"] #participants-button{position:absolute;left:14px;bottom:14px;z-index:5;background:#d96b3a;color:#fff;border-color:#fff8;min-height:clamp(42px,5.4vh,66px);padding:0 clamp(16px,1.8vw,30px);font-size:clamp(1rem,1.5vw,1.7rem);font-weight:800;border-radius:999px}
+#participants-button{display:none}body[data-screen="home"] #participants-button{display:inline-flex;align-items:center}
+.participants-dialog{width:min(calc(100% - 26px),900px)}
+.part-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;direction:rtl}
+.part-range{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(1.1rem,2vw,2rem);flex-wrap:wrap}
+.part-field{min-width:90px;height:60px;border:2px solid var(--primary);border-radius:10px;background:var(--white);color:var(--ink);font:800 1.6rem inherit;font-family:inherit;cursor:pointer}
+.part-field.is-active{background:#d96b3a;color:#fff}
+.part-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.part-result{display:grid;place-items:center;min-height:110px;font-size:clamp(3rem,8vw,6rem);font-weight:900;color:var(--primary);border:2px dashed var(--line);border-radius:18px}
+.part-note{margin:8px 0 0;color:var(--muted);min-height:1.4em}
+.part-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.part-keys button{aspect-ratio:1;border:0;border-radius:50%;background:#cfd8dc;color:#1c2a30;font-size:clamp(1.4rem,3vw,2.6rem);cursor:pointer}
+.part-keys button:active{transform:scale(.94)}
+@media(max-width:620px){.part-grid{grid-template-columns:1fr}}
+.edge-back{direction:ltr}
 </style>
 </head>
 <body data-screen="splash">
@@ -533,6 +554,7 @@ body[data-layout="stage"][data-card-shape="square"] .stage-category{border-radiu
     </div>
     <div class="stage-category-grid" aria-label="أقسام المسابقة"><button class="stage-category" type="button" data-category-shortcut="quran" style="--n:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-3-10-2v13c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v13"/><path d="m5 8 4 1m6 0 4-1M5 12l4 1m6 0 4-1"/></svg><strong>القرآن الكريم</strong><small></small></button><button class="stage-category" type="button" data-category-shortcut="sira" style="--n:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-9l7-7 7 7v9M9 21v-5a3 3 0 0 1 6 0v5M12 5V2m0 0 5 1-5 2"/></svg><strong>سيرة الإمام علي (عليه السلام)</strong><small></small></button><button class="stage-category" type="button" data-category-shortcut="worship" style="--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V5h16v17M8 22V12l4-5 4 5v10M2 22h20M7 5V2m10 3V2"/></svg><strong>العبادات</strong><small></small></button><button class="stage-category" type="button" data-category-shortcut="ethics" style="--n:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 3.5 11.5a5 5 0 0 1 7-7L12 6l1.5-1.5a5 5 0 0 1 7 7Z"/><path d="m8 12 3 3 5-5"/></svg><strong>الأخلاق</strong><small></small></button><button class="stage-category" type="button" data-category-shortcut="logic" style="--n:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/><path d="M12 1v1M2 6l2 1m18-1-2 1M2 14l2-1m18 1-2-1"/></svg><strong>تحديات الذكاء</strong><small></small></button></div>
     <div class="home-meta" aria-label="معلومات المسابقة"><div class="meta-tile"><strong id="home-bank">٣٢٥</strong><small>سؤالًا</small></div><div class="meta-tile"><strong id="home-categories">٥</strong><small>أقسام متنوعة</small></div><div class="meta-tile"><strong>١ / ٢</strong><small>فردي أو فريقان</small></div></div>
+  <button class="btn" type="button" id="participants-button">أرقام المشاركين</button>
   </section>
 
   <section class="shell" id="quiz" hidden>
@@ -639,6 +661,21 @@ body[data-layout="stage"][data-card-shape="square"] .stage-category{border-radiu
 <p id="appearance-status" class="status-line" role="status"></p><div class="actions config-actions"><button type="submit" class="btn primary">حفظ وتطبيق</button><button type="button" class="btn" id="reset-appearance">استعادة الافتراضي</button></div></form></dialog>
 <dialog id="bank-manager"><div class="dialog-body"><div class="dialog-head"><h2>إدارة بنك الأسئلة</h2><button type="button" class="btn icon" id="close-bank">×</button></div><div class="config-panel"><h3>استيراد الأسئلة</h3><label class="field">القسم المستهدف<select id="import-category"></select></label><label class="field">رفع ملف Word أو PDF أو نص<input type="file" id="question-file" accept=".docx,.doc,.pdf,.txt,.csv"></label><p class="hint">Word بصيغة DOCX، وPDF نصي (يتطلب اتصالًا بالإنترنت لتحميل قارئ PDF). لا يدعم PDF المصوّر أو DOC القديم مباشرة. يمكن نسخ النص ولصقه بدلًا من ذلك.</p><label class="field">نص الأسئلة<textarea id="import-text" placeholder="السؤال | الإجابة الصحيحة | الخيار الثاني | الخيار الثالث | المرجع (اختياري)
 ما أول سورة في المصحف؟ | الفاتحة | البقرة | الناس | القرآن الكريم"></textarea></label><div class="actions"><button class="btn primary" type="button" id="parse-questions">تحليل ومعاينة</button><button class="btn" type="button" id="new-question">إضافة سؤال يدويًا</button><button class="btn" type="button" id="import-template">تنزيل نموذج نصي</button></div><p class="hint">يدعم أيضًا: سؤال: … ثم الجواب: … ثم خيار 2: … وخيار 3: … في أسطر منفصلة. يجب استكمال الخيارات الثلاثة قبل الاعتماد.</p><div class="status-line" id="import-status" role="status"></div><div id="import-preview" class="import-preview"></div><button class="btn primary" type="button" id="commit-questions" disabled>اعتماد الأسئلة في البنك</button></div><div class="config-panel"><h3>الأسئلة التي أضفتها</h3><p class="hint" id="custom-count"></p><div class="admin-list" id="custom-list"></div><div class="actions"><button type="button" class="btn" id="export-custom">نسخة احتياطية للأسئلة المضافة</button><label class="field">استعادة نسخة JSON<input type="file" id="restore-custom" accept=".json"></label></div></div></div></dialog>
+<dialog id="participants" class="participants-dialog" aria-labelledby="part-title">
+  <div class="dialog-body">
+    <div class="dialog-head"><h2 id="part-title">أرقام المشاركين</h2><button class="btn icon" id="close-participants" type="button" aria-label="إغلاق">×</button></div>
+    <div class="part-grid">
+      <div class="part-side">
+        <div class="part-range"><span>من</span><button type="button" id="part-from" class="part-field is-active">1</button><span>الى</span><button type="button" id="part-to" class="part-field">20</button></div>
+        <div class="part-actions"><button class="btn" type="button" id="part-save">حفظ</button><button class="btn primary" type="button" id="part-draw">سحب رقم</button><button class="btn" type="button" id="part-reset">إعادة</button></div>
+        <output id="part-result" class="part-result">—</output>
+        <p id="part-note" class="part-note"></p>
+      </div>
+      <div class="part-keys" id="part-keys"></div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="leave" aria-labelledby="leave-title">
   <form class="dialog-body" method="dialog">
     <h2 id="leave-title">العودة إلى الرئيسية؟</h2>
@@ -1062,6 +1099,7 @@ function goHome() {
   game = undefined;
   showScreen('home');
   $('home-title').focus({preventScroll: true});
+  if(competitionStarted){competitionStarted=false;openingStopped=false;openingFinished=false;openingTrack.muted=false;try{openingTrack.currentTime=0}catch(e){}tryOpeningTrack();}
 }
 
 function resetPause(){pausedRemaining=undefined;$('pause-clock').hidden=true;$('pause-clock').textContent='إيقاف الوقت';$('clock-track').hidden=true;$('clock-fill').style.width='100%';$('question-stage').classList.remove('question-stage-paused');}
@@ -1250,9 +1288,30 @@ document.getElementById('exit-app').addEventListener('click',()=>{
 
 // Edge arrows: back to the home screen from quiz/result.
 function updateEdgeBack(){const s=document.body.dataset.screen,on=s==='quiz'||s==='result';document.getElementById('edge-r').hidden=!on;document.getElementById('edge-l').hidden=!on;}
-function edgeBack(){const s=document.body.dataset.screen;if(s==='result')document.getElementById('back').click();else if(s==='quiz')document.getElementById('exit').click();}
+function edgeBack(){const s=document.body.dataset.screen;if(s==='result')document.getElementById('back').click();else if(s==='quiz')document.getElementById('exit').click();else if(s==='home')showScreen('welcome');}
 document.getElementById('edge-r').addEventListener('click',edgeBack);document.getElementById('edge-l').addEventListener('click',edgeBack);
 const _show2=showScreen;showScreen=function(id){_show2(id);updateEdgeBack();};updateEdgeBack();
+
+// v8: participants numbers + sound on return home + home back arrow
+(function(){
+ const KEY='kunuz-participants-v1';let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+ let from=Number.isInteger(st.from)?st.from:1,to=Number.isInteger(st.to)?st.to:20,drawn=Array.isArray(st.drawn)?st.drawn:[],active='from';
+ const F=$('part-from'),T=$('part-to');
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({from,to,drawn}))}catch(e){}};
+ const show=()=>{F.textContent=from;T.textContent=to;F.classList.toggle('is-active',active==='from');T.classList.toggle('is-active',active==='to');$('part-note').textContent=`المتبقي: ${Math.max(0,to-from+1-drawn.length)} من ${Math.max(0,to-from+1)}`};
+ const keys=$('part-keys');
+ ['1','2','3','4','5','6','7','8','9','0','⌫','C'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{let v=String(active==='from'?from:to);if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);else v=(v+k).slice(0,4);const n=v===''?0:parseInt(v,10);if(active==='from')from=n;else to=n;show();};keys.append(b)});
+ F.onclick=()=>{active='from';show()};T.onclick=()=>{active='to';show()};
+ $('participants-button').onclick=()=>{show();$('participants').showModal()};
+ $('close-participants').onclick=()=>$('participants').close();
+ $('part-save').onclick=()=>{if(from<1)from=1;if(to<from)to=from;drawn=drawn.filter(n=>n>=from&&n<=to);persist();show();$('part-note').textContent='تم الحفظ — '+$('part-note').textContent};
+ $('part-draw').onclick=()=>{if(from<1)from=1;if(to<from)to=from;const pool=[];for(let n=from;n<=to;n++)if(!drawn.includes(n))pool.push(n);if(!pool.length){$('part-result').textContent='—';$('part-note').textContent='انتهت كل الأرقام، اضغط إعادة';return}const pick=pool[Math.floor(Math.random()*pool.length)];drawn.push(pick);persist();$('part-result').textContent=pick;show()};
+ $('part-reset').onclick=()=>{drawn=[];persist();$('part-result').textContent='—';show()};
+ show();
+})();
+// edge arrows also on home (back to the welcome screen)
+updateEdgeBack=function(){const s=document.body.dataset.screen,on=s==='quiz'||s==='result'||s==='home';document.getElementById('edge-r').hidden=!on;document.getElementById('edge-l').hidden=!on;};
+updateEdgeBack();
 
 startOpeningTrack();
 </script>
