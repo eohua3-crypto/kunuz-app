@@ -1,0 +1,6 @@
+{
+  "appId": "com.kunuz.waleed",
+  "appName": "كنوز وليد الكعبة",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
