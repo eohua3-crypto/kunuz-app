@@ -513,6 +513,25 @@ body[data-screen="home"] #participants-button{position:absolute;left:14px;bottom
 .part-keys button:active{transform:scale(.94)}
 @media(max-width:620px){.part-grid{grid-template-columns:1fr}}
 .edge-back{direction:ltr}
+
+/* v9 polish */
+body[data-screen="home"] #participants-button{position:static!important;justify-self:center;margin:0}
+.home-layout{justify-items:stretch}
+@media(max-aspect-ratio:1/1){
+ .welcome{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px)}
+ .welcome .welcome-art{object-fit:cover!important;object-position:50% 40%!important}
+ body[data-layout="stage"] .home-layout .cover{min-height:clamp(430px,56dvh,900px)}
+ body[data-layout="stage"] .cover > img{object-fit:cover!important;object-position:50% 45%}
+ .welcome h1{margin-bottom:clamp(110px,14vh,180px)}
+}
+.btn,.tools .btn{touch-action:manipulation}
+.tools .btn.icon{width:52px;min-height:52px}
+
+@media(max-aspect-ratio:1/1){
+ body[data-layout="stage"] .home-layout{background-size:cover,cover!important;background-position:center,50% 40%!important;min-height:calc(100dvh - 190px);align-content:space-between;justify-items:stretch}
+ body[data-layout="stage"] .home-layout .cover{align-self:center}
+ body[data-layout="stage"] .cover-copy h1{font-size:clamp(2.4rem,9vw,4.6rem)}
+}
 </style>
 </head>
 <body data-screen="splash">
@@ -522,7 +541,7 @@ body[data-screen="home"] #participants-button{position:absolute;left:14px;bottom
   <div class="tools">
     <button class="btn icon" id="sound" type="button" aria-label="الصوت" aria-pressed="true" title="الصوت">♪</button>
     <button class="btn icon" id="stage-mode" type="button" title="تبديل وضع العرض" aria-label="تبديل وضع العرض" aria-pressed="false">◐</button>
-    <button class="btn icon" id="exit-app" type="button" aria-label="خروج من التطبيق" title="خروج من التطبيق">⏻</button>
+    <button class="btn icon" id="exit-app" type="button" aria-label="خروج من التطبيق" title="خروج من التطبيق"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
     <button class="btn icon" id="fullscreen" type="button" aria-label="ملء الشاشة" aria-pressed="false" title="ملء الشاشة">⛶</button>
   </div>
 </header>
@@ -1097,9 +1116,15 @@ function goHome() {
   stopClock();
   resetPause();
   game = undefined;
-  showScreen('home');
-  $('home-title').focus({preventScroll: true});
-  if(competitionStarted){competitionStarted=false;openingStopped=false;openingFinished=false;openingTrack.muted=false;try{openingTrack.currentTime=0}catch(e){}tryOpeningTrack();}
+  if(competitionStarted){
+    competitionStarted=false;openingStopped=false;openingFinished=false;openingTrack.muted=false;
+    try{openingTrack.currentTime=0}catch(e){}
+    showScreen('welcome');$('welcome-title').focus({preventScroll: true});
+    tryOpeningTrack();
+  } else {
+    showScreen('home');
+    $('home-title').focus({preventScroll: true});
+  }
 }
 
 function resetPause(){pausedRemaining=undefined;$('pause-clock').hidden=true;$('pause-clock').textContent='إيقاف الوقت';$('clock-track').hidden=true;$('clock-fill').style.width='100%';$('question-stage').classList.remove('question-stage-paused');}
