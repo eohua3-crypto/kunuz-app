@@ -22,13 +22,17 @@ jobs:
       - run: npx cap add android
       - name: Launcher icon
         run: |
+          pip install pillow
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            d=android/app/src/main/res/mipmap-${p%%:*}; s=${p##*:}
-            convert icon-512.png -resize ${s}x${s} $d/ic_launcher.png
-            cp $d/ic_launcher.png $d/ic_launcher_round.png
-            rm -f $d/ic_launcher_foreground.png
-          done
+          python3 - <<'PY'
+          from PIL import Image
+          src=Image.open('icon-512.png').convert('RGBA')
+          for d,s in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
+              base='android/app/src/main/res/mipmap-'+d+'/'
+              im=src.resize((s,s),Image.LANCZOS)
+              im.save(base+'ic_launcher.png'); im.save(base+'ic_launcher_round.png')
+          PY
+          rm -f android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
