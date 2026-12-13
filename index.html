@@ -838,6 +838,16 @@ html body[data-screen="quiz"] .opt.wrong{animation:wshake .45s}
 @keyframes wshake{25%{translate:-8px 0}50%{translate:8px 0}75%{translate:-5px 0}}
 html body[data-screen="quiz"] #next2:not([hidden]){position:fixed!important;left:clamp(14px,2vw,34px)!important;right:auto!important;bottom:clamp(14px,3vh,36px)!important}
 html body:not([data-screen="quiz"]) #next2{display:none!important}
+html body[data-screen="quiz"] #feedback,html body[data-screen="quiz"] #answer-source{display:none!important}
+html body[data-screen="quiz"] main{padding:clamp(86px,12vh,130px) clamp(14px,3vw,56px) clamp(76px,9.5vh,100px)!important;max-width:none!important;width:100%!important;box-sizing:border-box;height:100dvh;display:flex!important;flex-direction:column}
+html body[data-screen="quiz"] main>.panel,html body[data-screen="quiz"] #quiz{flex:1;min-height:0;display:flex!important;flex-direction:column;max-width:none!important;width:100%!important;margin:0!important}
+html body[data-screen="quiz"] #question-stage:not([hidden]){flex:1;min-height:0;display:flex!important;flex-direction:column;gap:clamp(12px,2.4vh,28px);width:100%!important;max-width:none!important;margin:0!important}
+html body[data-screen="quiz"] .q-wrap{flex:0 0 30%;display:flex;align-items:center;width:100%!important;max-width:none!important;margin:0!important}
+html body[data-screen="quiz"] .question{width:100%!important;max-width:none!important;min-height:0!important;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;font-size:clamp(1.7rem,4.6vmin,4rem)!important;line-height:1.5!important;margin:0!important}
+html body[data-screen="quiz"] #options{flex:1;min-height:0;display:flex!important;flex-direction:column;gap:clamp(12px,2.4vh,28px);width:100%!important;max-width:none!important;margin:0!important;padding:0!important;grid-template-columns:none!important}
+html body[data-screen="quiz"] #options .opt{flex:1;min-height:0!important;width:100%!important;max-width:none!important;font-size:clamp(1.6rem,4.2vmin,3.6rem)!important;font-weight:800!important}
+html body[data-screen="quiz"] #quiz>.panel{flex:1;min-height:0;display:flex!important;flex-direction:column;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body[data-screen="quiz"] #quiz{max-width:none!important;width:100%!important}
 </style>
 </head>
 <body data-screen="splash">
